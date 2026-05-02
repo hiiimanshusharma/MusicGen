@@ -97,7 +97,7 @@ export default function SharePage() {
                 Love this? Create your own!
               </h3>
               <p className="text-sm text-surface-200 mb-4">
-                Turn your memories into a custom AI-generated song in minutes.
+                Turn your memories into a custom personalized song in minutes.
               </p>
               <a href="/create" className="inline-block px-8 py-3 rounded-full btn-shimmer text-white text-sm font-semibold">
                 Create Your Song →

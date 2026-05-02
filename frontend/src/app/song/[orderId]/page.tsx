@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { AlertCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LyricsEditor from "@/components/LyricsEditor";
@@ -82,7 +83,9 @@ export default function SongPage() {
         setLyricsData(data);
         if (!data.user_approved) setStage("lyrics_ready");
       }
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   };
 
   const fetchVersions = async () => {
@@ -98,14 +101,19 @@ export default function SongPage() {
           setStage("completed");
         }
       }
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   };
 
   const handleEditLyrics = async (lyrics: string, title: string) => {
     if (!token) return;
     await fetch(`/api/orders/${orderId}/lyrics`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({ lyrics, song_title: title }),
     });
     fetchLyrics();
@@ -150,14 +158,19 @@ export default function SongPage() {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();
-    alert(`Music regeneration: ₹${data.amount_inr}. Razorpay checkout will open.`);
+    alert(
+      `Music regeneration: ₹${data.amount_inr}. Razorpay checkout will open.`
+    );
   };
 
   const handleToggleVisibility = async (pub: boolean) => {
     if (!token) return;
     await fetch(`/api/orders/${orderId}/visibility`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({ is_public: pub }),
     });
     setIsPublic(pub);
@@ -170,12 +183,14 @@ export default function SongPage() {
       <div className="pt-24 pb-16 px-4">
         {stage === "loading" && (
           <div className="text-center py-20">
-            <div className="w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-surface-200">Loading your song…</p>
+            <div className="w-8 h-8 border-2 border-accent-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-surface-400">Loading your song…</p>
           </div>
         )}
 
-        {(stage === "generating_lyrics" || stage === "composing_music" || stage === "retrying") && (
+        {(stage === "generating_lyrics" ||
+          stage === "composing_music" ||
+          stage === "retrying") && (
           <ProgressTracker stage={stage} message={message} />
         )}
 
@@ -204,10 +219,20 @@ export default function SongPage() {
 
         {stage === "refund" && (
           <div className="max-w-lg mx-auto text-center py-20">
-            <div className="text-5xl mb-4">😔</div>
-            <h2 className="text-2xl font-display font-bold text-white mb-4">Generation Issue</h2>
-            <p className="text-surface-200 mb-6">{message}</p>
-            <a href="/dashboard" className="px-6 py-3 rounded-full bg-surface-700 text-white text-sm font-medium">
+            <div className="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4">
+              <AlertCircle
+                className="w-7 h-7 text-red-400"
+                strokeWidth={1.5}
+              />
+            </div>
+            <h2 className="text-2xl font-display font-bold text-white mb-4">
+              Generation Issue
+            </h2>
+            <p className="text-surface-400 mb-6">{message}</p>
+            <a
+              href="/dashboard"
+              className="px-6 py-3 rounded-full btn-ghost text-sm"
+            >
               Go to Dashboard
             </a>
           </div>

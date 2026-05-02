@@ -28,12 +28,12 @@ export default function CategoryBucket({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-4 tracking-tight">
             Choose Your <span className="gradient-text">Moment</span>
           </h2>
-          <p className="text-surface-200 text-lg max-w-2xl mx-auto">
+          <p className="text-surface-400 text-lg max-w-2xl mx-auto">
             Browse through our collection of song categories — from romantic
-            proposals to corporate anthems, we've got every occasion covered.
+            proposals to corporate anthems, we&apos;ve got every occasion covered.
           </p>
         </div>
 

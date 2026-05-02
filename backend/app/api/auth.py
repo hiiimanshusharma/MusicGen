@@ -30,23 +30,36 @@ def create_access_token(user_id: str) -> str:
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
 
 
+from fastapi.security import OAuth2PasswordBearer
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/google")
+
 def get_current_user(
-    token: str = Depends(lambda: ""),
+    token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
 ) -> User:
     """Dependency to extract and verify the current user from JWT."""
+    import uuid
     try:
         payload = jwt.decode(
             token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
         )
-        user_id = payload.get("sub")
-        if not user_id:
+        user_id_str = payload.get("sub")
+        if not user_id_str:
             raise HTTPException(status_code=401, detail="Invalid token")
+        
+        try:
+            user_id = uuid.UUID(user_id_str)
+        except ValueError:
+            raise HTTPException(status_code=401, detail="Invalid user ID format")
+            
         user = db.query(User).filter(User.id == user_id).first()
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
         return user
-    except Exception:
+    except Exception as e:
+        if isinstance(e, HTTPException):
+            raise
         raise HTTPException(status_code=401, detail="Authentication required")
 
 

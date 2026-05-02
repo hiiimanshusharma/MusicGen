@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { Play, Pause } from "lucide-react";
 
 interface AudioPlayerProps {
   src: string;
@@ -11,7 +12,11 @@ interface AudioPlayerProps {
 /**
  * Audio player component with play/pause, progress bar, and duration display.
  */
-export default function AudioPlayer({ src, title, compact = false }: AudioPlayerProps) {
+export default function AudioPlayer({
+  src,
+  title,
+  compact = false,
+}: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -56,7 +61,11 @@ export default function AudioPlayer({ src, title, compact = false }: AudioPlayer
   };
 
   return (
-    <div className={`flex items-center gap-3 ${compact ? "p-2" : "p-4 glass rounded-xl"}`}>
+    <div
+      className={`flex items-center gap-3 ${
+        compact ? "p-2" : "p-4 glass rounded-xl"
+      }`}
+    >
       <audio
         ref={audioRef}
         src={src}
@@ -68,23 +77,21 @@ export default function AudioPlayer({ src, title, compact = false }: AudioPlayer
       {/* Play/Pause button */}
       <button
         onClick={togglePlay}
-        className="w-10 h-10 rounded-full bg-primary-600 hover:bg-primary-500 flex items-center justify-center text-white transition-colors flex-shrink-0"
+        className="w-10 h-10 rounded-full bg-accent-500 hover:bg-accent-400 flex items-center justify-center text-surface-950 transition-colors duration-200 flex-shrink-0 cursor-pointer"
         aria-label={isPlaying ? "Pause" : "Play"}
       >
         {isPlaying ? (
-          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
-          </svg>
+          <Pause className="w-4 h-4" strokeWidth={2} fill="currentColor" />
         ) : (
-          <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <Play className="w-4 h-4 ml-0.5" strokeWidth={2} fill="currentColor" />
         )}
       </button>
 
       <div className="flex-1 min-w-0">
         {title && (
-          <p className="text-sm text-white font-medium truncate mb-1">{title}</p>
+          <p className="text-sm text-white font-medium truncate mb-1">
+            {title}
+          </p>
         )}
 
         {/* Progress bar */}
@@ -93,17 +100,21 @@ export default function AudioPlayer({ src, title, compact = false }: AudioPlayer
           onClick={handleSeek}
         >
           <div
-            className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full relative"
+            className="h-full bg-accent-500 rounded-full relative"
             style={{ width: `${progress}%` }}
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md" />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md" />
           </div>
         </div>
 
         {/* Time display */}
         <div className="flex justify-between mt-1">
-          <span className="text-xs text-surface-200">{formatTime(currentTime)}</span>
-          <span className="text-xs text-surface-200">{formatTime(duration)}</span>
+          <span className="text-xs text-surface-500">
+            {formatTime(currentTime)}
+          </span>
+          <span className="text-xs text-surface-500">
+            {formatTime(duration)}
+          </span>
         </div>
       </div>
     </div>

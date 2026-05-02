@@ -9,46 +9,33 @@ from app.models.category import Category, SubCategory
 
 CATEGORIES = {
     "Romantic Moments": [
-        "Proposal Song", "Love Confession", "Couple Anniversary",
-        "Wedding First Dance", "Bride Entry", "Groom Entry",
-        "Couple Entry", "Long Distance Love", "Patch-Up Song",
-        "Valentine's Song",
+        "Proposal /Love Confession Song", "Love Song", "First Meet",
+        "Relationship Anniversary Song", "Wedding Anniversary Song",
     ],
-    "Wedding & Ceremonies": [
-        "Engagement / Ring Ceremony", "Roka Ceremony", "Haldi Ceremony",
-        "Mehendi Ceremony", "Baraat Entry", "Varmala Moment",
-        "Vidai Song", "Reception Entry", "Wedding Highlight Song",
+    "Pre-Wedding Ceremonies": [
+        "Pre Wedding Song", "Roka Ceremony", "Haldi Ceremony", "Mehendi Ceremony",
+        "Couple Entry", "Engagement / Ring Ceremony", "Sangeet Ceremony", "Cocktail Party",
+    ],
+    "Wedding Ceremonies": [
+        "Baraat Entry", "Groom Entry", "Bride Entry", "Varmala Moment",
+        "Phere Song", "Vidai Song", "Wedding Highlight Song",
+    ],
+    "Post Wedding": [
+        "Wedding First Dance", "Reception Entry", "Honeymoon Highlight", "After-Party Song",
     ],
     "Birthdays & Celebrations": [
-        "Birthday Song", "Milestone Birthday", "Surprise Party Song",
-        "Friendship Celebration", "Graduation Celebration",
-        "Promotion Celebration", "Retirement Song",
-        "House Warming", "Festival Celebration",
+        "Birthday Song", "Graduation Celebration", "Promotion Celebration",
+        "Retirement Song", "House Warming", "Parents Anniversary",
     ],
     "Family Moments": [
         "New Baby Welcome", "Baby Shower", "Gender Reveal",
         "Mother Appreciation", "Father Appreciation",
-        "Parents Anniversary", "Sibling Love", "Family Tribute",
-    ],
-    "Friendship & Social": [
-        "Friendship Song", "Best Friend Tribute", "Friend Roast Song",
-        "Squad Anthem", "College Memories", "Reunion Song",
-        "Farewell Song", "Long Distance Friendship",
     ],
     "Emotional & Personal": [
-        "Apology Song", "Thank You Song", "Motivation Song",
-        "Self-Love Song", "Healing / Breakup Song", "Missing Someone",
-        "Tribute to Someone", "Memorial Song",
+        "Apology Song", "Healing / Breakup Song", "Tribute to Someone",
     ],
-    "Fun & Creative": [
-        "Funny Roast Song", "Custom Rap Song", "Pet Tribute Song",
-        "Gaming Theme Song", "Personal Theme Song",
-        "AI Birthday Rap", "Inside Joke Song",
-    ],
-    "Business & Professional": [
-        "Company Anthem", "Brand Promotion Song", "Product Launch Song",
-        "Startup Pitch Song", "Team Celebration Song",
-        "Corporate Event Song",
+    "Rap Song": [
+        "With Male Chorus", "With Female Chorus", "No Chorus", "Duet Chorus",
     ],
 }
 

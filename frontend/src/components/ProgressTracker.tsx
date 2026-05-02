@@ -1,22 +1,27 @@
 "use client";
 
+import { PenLine, FileText, Music, CheckCircle2 } from "lucide-react";
+
 interface ProgressTrackerProps {
   stage: string;
   message: string;
 }
 
 const STAGES = [
-  { key: "generating_lyrics", label: "Writing Lyrics", icon: "✍️" },
-  { key: "lyrics_ready", label: "Lyrics Ready", icon: "📝" },
-  { key: "composing_music", label: "Composing Music", icon: "🎵" },
-  { key: "completed", label: "Song Ready!", icon: "🎉" },
+  { key: "generating_lyrics", label: "Writing Lyrics", Icon: PenLine },
+  { key: "lyrics_ready", label: "Lyrics Ready", Icon: FileText },
+  { key: "composing_music", label: "Composing Music", Icon: Music },
+  { key: "completed", label: "Song Ready!", Icon: CheckCircle2 },
 ];
 
 /**
  * Visual progress tracker (FR-034).
  * Shows current stage in the song creation pipeline.
  */
-export default function ProgressTracker({ stage, message }: ProgressTrackerProps) {
+export default function ProgressTracker({
+  stage,
+  message,
+}: ProgressTrackerProps) {
   const currentIndex = STAGES.findIndex((s) => s.key === stage);
   const isError = stage === "failed" || stage === "refund";
 
@@ -27,29 +32,44 @@ export default function ProgressTracker({ stage, message }: ProgressTrackerProps
         {STAGES.map((s, i) => {
           const isActive = i === currentIndex;
           const isCompleted = i < currentIndex;
+          const Icon = s.Icon;
 
           return (
             <div key={s.key} className="flex items-center flex-1">
               <div className="flex flex-col items-center">
                 <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center text-xl transition-all ${
+                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
                     isCompleted
-                      ? "bg-green-500/20 text-green-400"
+                      ? "bg-emerald-500/15 text-emerald-400"
                       : isActive
-                      ? "bg-primary-600 text-white animate-pulse-slow"
-                      : "bg-surface-800 text-surface-200"
+                      ? "bg-accent-500 text-surface-950 animate-pulse-slow"
+                      : "bg-surface-800 text-surface-500"
                   }`}
                 >
-                  {isCompleted ? "✓" : s.icon}
+                  {isCompleted ? (
+                    <CheckCircle2 className="w-5 h-5" strokeWidth={2} />
+                  ) : (
+                    <Icon className="w-5 h-5" strokeWidth={1.5} />
+                  )}
                 </div>
-                <span className={`text-xs mt-2 ${isActive ? "text-primary-400 font-semibold" : "text-surface-200"}`}>
+                <span
+                  className={`text-xs mt-2 ${
+                    isActive
+                      ? "text-accent-500 font-semibold"
+                      : "text-surface-500"
+                  }`}
+                >
                   {s.label}
                 </span>
               </div>
 
               {/* Connector line */}
               {i < STAGES.length - 1 && (
-                <div className={`flex-1 h-0.5 mx-2 ${isCompleted ? "bg-green-500/50" : "bg-surface-700"}`} />
+                <div
+                  className={`flex-1 h-0.5 mx-2 transition-colors duration-300 ${
+                    isCompleted ? "bg-emerald-500/40" : "bg-surface-700"
+                  }`}
+                />
               )}
             </div>
           );
@@ -57,15 +77,30 @@ export default function ProgressTracker({ stage, message }: ProgressTrackerProps
       </div>
 
       {/* Status message */}
-      <div className={`text-center p-6 rounded-2xl ${isError ? "bg-red-900/20 border border-red-500/30" : "glass"}`}>
-        <p className={`text-sm ${isError ? "text-red-400" : "text-surface-200"}`}>{message}</p>
+      <div
+        className={`text-center p-6 rounded-2xl ${
+          isError ? "bg-red-900/20 border border-red-500/30" : "glass"
+        }`}
+      >
+        <p
+          className={`text-sm ${
+            isError ? "text-red-400" : "text-surface-300"
+          }`}
+        >
+          {message}
+        </p>
 
         {stage === "composing_music" && (
           <div className="mt-4">
             <div className="w-full h-1.5 bg-surface-700 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full animate-pulse" style={{ width: "60%" }} />
+              <div
+                className="h-full bg-accent-500 rounded-full animate-pulse"
+                style={{ width: "60%" }}
+              />
             </div>
-            <p className="text-xs text-surface-200 mt-2">This may take a few minutes…</p>
+            <p className="text-xs text-surface-500 mt-2">
+              This may take a few minutes…
+            </p>
           </div>
         )}
       </div>
