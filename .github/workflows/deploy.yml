@@ -25,6 +25,6 @@ jobs:
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           working-directory: ./frontend
-          vercel-version: vercel@latest
+          vercel-version: latest
           vercel-args: ${{ github.ref == 'refs/heads/master' && '--prod' || '' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
