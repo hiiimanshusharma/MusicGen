@@ -1,0 +1,29 @@
+# Frontend build, cache, and dependencies
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/package-lock.json
+frontend/yarn.lock
+
+# Backend dependencies and cache
+backend/venv/
+backend/env/
+backend/__pycache__/
+backend/.pytest_cache/
+backend/.venv/
+
+# Raw logs and scratchpads
+scratchpad.md
+*.log
+
+# Checklists, Task Tracking, and Raw API Contracts
+# (We keep plan.md, spec.md, research.md, and data-model.md because they describe logic and architecture)
+specs/*/tasks.md
+specs/*/quickstart.md
+specs/*/checklists/
+specs/*/contracts/
+
+# Graphify's own output folder
+graphify-out/
